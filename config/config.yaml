@@ -1,0 +1,20 @@
+# FactoraAI Project Configuration
+# Placeholder configuration structure based on docs/architecture.md
+
+project:
+  name: FactoraAI
+  random_seed: 42
+
+paths:
+  data_raw: data/raw
+  data_interim: data/interim
+  data_processed: data/processed
+  data_external: data/external
+  artifacts_checkpoints: artifacts/checkpoints
+  artifacts_models: artifacts/models
+  artifacts_tokenizers: artifacts/tokenizers
+  artifacts_reports: artifacts/reports
+
+labels:
+  fake: 0
+  real: 1

@@ -1,0 +1,33 @@
+# Model Hyperparameter Configuration
+# Initial starting configurations from docs/architecture.md (Section 2.4)
+
+bert:
+  pretrained_model_name: bert-base-uncased
+  max_seq_length: 256
+  dropout: 0.3
+  learning_rate: 2.0e-5
+  optimizer: AdamW
+  batch_size: 16
+  epochs: 3
+
+bilstm:
+  max_seq_length: 256
+  embedding_dim: 128
+  hidden_size: 128
+  num_layers: 1
+  dropout: 0.3
+  learning_rate: 1.0e-3
+  optimizer: AdamW
+  batch_size: 32
+  epochs: 10
+
+hybrid_bert_bilstm:
+  pretrained_model_name: bert-base-uncased
+  max_seq_length: 256
+  bilstm_hidden_size: 128
+  bilstm_layers: 1
+  dropout: 0.3
+  learning_rate: 2.0e-5
+  optimizer: AdamW
+  batch_size: 16
+  epochs: 3

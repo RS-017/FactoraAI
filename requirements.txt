@@ -1,0 +1,29 @@
+# Core Deep Learning & NLP
+torch
+transformers
+numpy
+pandas
+scikit-learn
+
+# Explainable AI
+shap
+captum
+
+# Visualization & Notebooks
+matplotlib
+plotly
+jupyter
+
+# Backend & Database
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+sqlalchemy
+psycopg2-binary
+python-dotenv
+pyyaml
+
+# Testing
+pytest
+httpx
