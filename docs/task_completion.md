@@ -58,3 +58,11 @@
   - Implemented `scripts/verify_news.py` CLI and verified combined BiLSTM + verification smoke test (`search_status=not_configured`, `ml_status=ok`).
   - Implemented `tests/test_verification.py` and executed `pytest tests/test_utils.py tests/test_data.py tests/test_preprocessing.py tests/test_models.py tests/test_verification.py -v` inside `.venv`: **30 passed** (including mocked search/NLI tests and live BiLSTM integration).
   - Created `docs/EVIDENCE_VERIFICATION.md` and updated `docs/task_completion.md` and `docs/task_remaining.md`.
+
+- **Phase 6: FastAPI Backend and PostgreSQL Integration** (Completed: 2026-12-27)
+  - Installed `alembic==1.20.1` in `.venv`; updated `requirements.txt` and `.env.example` with backend API, CORS, and PostgreSQL placeholders.
+  - Implemented SQLAlchemy 2.x PostgreSQL layer (`src/database/{connection.py, models.py, repositories/analysis_repository.py}`), standalone PostgreSQL DDL (`database/schema.sql`), and Alembic initial migration (`alembic.ini`, `alembic/env.py`, `alembic/versions/0001_initial_schema.py`) across all 6 tables (`analyses`, `ml_predictions`, `claims`, `evidence`, `verification_summaries`, `model_metadata`); verified offline PostgreSQL DDL generation via `alembic upgrade head --sql`.
+  - Implemented async-safe service layer (`src/services/{prediction_service.py, verification_service.py, analysis_service.py}`) with bounded GPU/verification concurrency and partial-result preservation.
+  - Implemented FastAPI `/api/v1` routes (`health`, `ready`, `models`, `predict`, `verify`, `analyze`, `history`, `statistics`), Pydantic v2 schemas, CORS, lifespan management, and global exception handlers (`src/api/` and `backend/app/main.py` shim).
+  - Implemented `tests/test_api.py` (using isolated SQLite test DB for repository/API checks + live BiLSTM inference) and ran full suite inside `.venv`: **36 passed** in `12.26s`.
+  - Created `docs/BACKEND_API.md`, updated `README.md`, and updated `docs/task_completion.md` and `docs/task_remaining.md`.

@@ -3,7 +3,9 @@
 ## Blockers & Missing Prerequisites (For Upcoming Phases)
 
 - **Environment Credentials:** `GEMINI_API_KEY` and `SEARCH_API_KEY` in `.env` are empty (optional unless external API features are enabled); `DATABASE_URL` in `.env` uses placeholder credentials (`username:password`).
-- **Database Setup (Phase 10+):** Verify PostgreSQL `18.3` service is running, create the `factoraai` database/user, and update `DATABASE_URL` in `.env` (and `backend/.env` if used).
+- **PostgreSQL Service & Live SQL/Migration Validation:** Local PostgreSQL (`localhost:5432`) was unreachable (`TimeoutError`) during Phase 6; start PostgreSQL `18.3`, configure `DATABASE_URL` in `.env`, execute either `alembic upgrade head` or `psql -U postgres -d factoraai -f database/schema.sql` (+ `alembic stamp 0001_initial_schema`), and run live PostgreSQL integration tests.
+- **Authentication & Public Deployment:** Current FastAPI backend is an unauthenticated local MVP (`127.0.0.1`); user authentication and per-user data isolation are required before any multi-user/public deployment.
+- **Pending React + Vite Frontend (Phase 7):** Build the frontend UI consuming `/api/v1` endpoints.
 - **Missing Live Verification Credentials:** `SEARCH_API_KEY`, `SEARCH_PROVIDER`, `GEMINI_API_KEY`, and `GEMINI_MODEL` in `.env` are currently empty; live Tavily/Brave search and live Gemini API calls remain unverified until keys are provided.
 - **Live NLI Model Weight Download:** `NLIVerifier` (`cross-encoder/nli-deberta-v3-small`) is implemented with dynamic `id2label` resolution, but live inference with downloaded weights awaits the first live-search run.
 - **Untrained Models & Pending Full Training:** Standalone BERT (est. `~97.61 min` for 3 epochs) and Hybrid BERT-BiLSTM (est. `~207.37 min` for 3 epochs) are implemented and benchmarked but not yet full-trained; marked `untrained` in `ModelRegistry`.

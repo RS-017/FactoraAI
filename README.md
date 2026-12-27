@@ -44,3 +44,13 @@ The project also compares standalone BERT and BiLSTM models with the proposed hy
 A deep learning-based fake news detection platform that analyzes news content, predicts whether it is potentially fake or genuine, and provides interpretable insights into the model's predictions.
 
 *Note: Model predictions are intended for research and decision support and should not be treated as independent verification of factual claims.*
+
+## Running the Backend API
+
+Initialise PostgreSQL (choose either `alembic upgrade head` or `psql -U postgres -d factoraai -f database/schema.sql`), then launch FastAPI:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000
+```
+
+Interactive Swagger documentation is available at `http://127.0.0.1:8000/docs`. See [docs/BACKEND_API.md](docs/BACKEND_API.md) for PostgreSQL, Alembic, and endpoint details.
