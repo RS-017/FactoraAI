@@ -1,0 +1,31 @@
+{
+  "fake_or_real_news": {
+    "verified": true,
+    "encoding": {
+      "0": "FAKE",
+      "1": "REAL"
+    },
+    "notes": "Original string labels FAKE -> 0, REAL -> 1."
+  },
+  "welfake": {
+    "verified": true,
+    "encoding": {
+      "0": "FAKE",
+      "1": "REAL"
+    },
+    "notes": "Empirically verified against ISOT/McIntire overlap & Reuters articles: raw 0 = REAL (mapped to 1), raw 1 = FAKE (mapped to 0)."
+  },
+  "isot_fake_true": {
+    "verified": true,
+    "encoding": {
+      "0": "FAKE",
+      "1": "REAL"
+    },
+    "notes": "File-origin labels: Fake.csv -> 0 (FAKE), True.csv -> 1 (REAL)."
+  },
+  "fake_news_english_hf": {
+    "verified": false,
+    "included_in_binary_task": false,
+    "notes": "Remote Parquet (fake-vs-satire); not downloaded and excluded from binary fake-vs-real."
+  }
+}

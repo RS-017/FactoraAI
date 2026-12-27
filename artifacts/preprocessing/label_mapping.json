@@ -1,0 +1,12 @@
+{
+  "dataset": "welfake",
+  "raw_to_internal": {
+    "0": 1,
+    "1": 0
+  },
+  "internal_encoding": {
+    "0": "FAKE",
+    "1": "REAL"
+  },
+  "notes": "Empirically verified against ISOT/McIntire overlap & Reuters articles: raw 0 = REAL (mapped to 1), raw 1 = FAKE (mapped to 0)."
+}

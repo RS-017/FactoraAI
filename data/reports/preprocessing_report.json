@@ -1,0 +1,149 @@
+{
+  "dataset": "welfake",
+  "source_archive": "D:\\Factora\\archive.zip",
+  "cleaning_stats": {
+    "total_input_records": 72134,
+    "dropped_missing_or_empty_text": 783,
+    "missing_headlines_kept": 558,
+    "retained_records": 71351,
+    "html_cleaned_count": 369,
+    "datelines_stripped_count": 21916,
+    "reuters_dateline_prefix_before": 21100,
+    "reuters_dateline_prefix_after": 0,
+    "reuters_anywhere_before": 21290,
+    "reuters_anywhere_after": 192
+  },
+  "dedup_stats": {
+    "input_records": 71351,
+    "conflicting_label_groups": 0,
+    "quarantined_conflict_records": 0,
+    "removed_same_label_duplicates": 8650,
+    "retained_unique_records": 62701,
+    "near_duplicate_links_merged": 4175,
+    "near_duplicate_groups_gt1": 1798
+  },
+  "leakage_verification": {
+    "zero_leakage_verified": true,
+    "article_id_overlap": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "duplicate_group_overlap": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "text_hash_overlap": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "splits": {
+      "train": {
+        "total": 43892,
+        "fake_0": 19749,
+        "real_1": 24143
+      },
+      "validation": {
+        "total": 9406,
+        "fake_0": 4172,
+        "real_1": 5234
+      },
+      "test": {
+        "total": 9403,
+        "fake_0": 4162,
+        "real_1": 5241
+      }
+    }
+  },
+  "bert_preprocessing": {
+    "tokenizer_name": "bert-base-uncased",
+    "default_max_seq_length": 256,
+    "length_and_truncation": {
+      "total_docs": 62701,
+      "min_tokens": 3,
+      "mean_tokens": 719.05,
+      "median_tokens": 527.0,
+      "p95_tokens": 1824.0,
+      "max_tokens": 118488,
+      "truncation_rates_pct": {
+        "128": 90.45,
+        "256": 80.64,
+        "512": 51.98
+      }
+    }
+  },
+  "bilstm_preprocessing": {
+    "max_vocab_size": 30000,
+    "min_freq": 2,
+    "max_seq_length": 512,
+    "train_coverage": {
+      "vocab_size": 30000,
+      "total_docs": 43892,
+      "total_tokens": 29277054,
+      "token_coverage_pct": 98.21,
+      "oov_rate_pct": 1.79,
+      "truncation_rate_pct": 47.13,
+      "mean_word_tokens": 667.02,
+      "median_word_tokens": 492.0,
+      "p95_word_tokens": 1704.45,
+      "max_word_tokens": 23626
+    },
+    "val_coverage": {
+      "vocab_size": 30000,
+      "total_docs": 9406,
+      "total_tokens": 6171069,
+      "token_coverage_pct": 98.12,
+      "oov_rate_pct": 1.88,
+      "truncation_rate_pct": 46.57,
+      "mean_word_tokens": 656.08,
+      "median_word_tokens": 488.0,
+      "p95_word_tokens": 1670.0,
+      "max_word_tokens": 28722
+    }
+  },
+  "dataloader_smoke_tests": {
+    "bert_batch_shapes": {
+      "input_ids": [
+        4,
+        256
+      ],
+      "attention_mask": [
+        4,
+        256
+      ],
+      "label": [
+        4
+      ]
+    },
+    "hybrid_batch_shapes": {
+      "input_ids": [
+        4,
+        256
+      ],
+      "attention_mask": [
+        4,
+        256
+      ],
+      "label": [
+        4
+      ],
+      "length": [
+        4
+      ]
+    },
+    "bilstm_batch_shapes": {
+      "input_ids": [
+        4,
+        512
+      ],
+      "length": [
+        4
+      ],
+      "label": [
+        4
+      ]
+    }
+  }
+}

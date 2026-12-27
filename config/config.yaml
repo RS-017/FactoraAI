@@ -18,3 +18,22 @@ paths:
 labels:
   fake: 0
   real: 1
+
+preprocessing:
+  primary_dataset: welfake
+  source_archive: D:\Factora\archive.zip
+  label_mapping_path: data/reports/label_mapping.json
+  split_ratios:
+    train: 0.70
+    validation: 0.15
+    test: 0.15
+  strip_reuters_dateline: true
+  bert:
+    pretrained_model_name: bert-base-uncased
+    max_seq_length: 256
+    alternative_seq_lengths: [128, 512]
+  bilstm:
+    max_vocab_size: 30000
+    min_freq: 2
+    max_seq_length: 512
+    lowercase: true
